@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>工作坊回顾片 Skill 交接指南</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 单栏阅读稿 + 左侧时间码刻度线，章节像剪辑时间线上的段落 */
+:root{
+  --bg:#f5f8f6; --surface:#ffffff; --fg:#14201b; --muted:#5b6b64; --line:#d9e3de;
+  --accent:#1f9d5c; --accent-soft:#e3f4ea; --warn:#b4472f; --warn-soft:#f8e7e2; --blue:#2f6fae; --blue-soft:#e4eef8;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1613; --surface:#16201c; --fg:#e4ece8; --muted:#93a59d; --line:#2a3833;
+  --accent:#43c983; --accent-soft:#163326; --warn:#e7826a; --warn-soft:#3a1f19; --blue:#7fb0e3; --blue-soft:#172838; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1613; --surface:#16201c; --fg:#e4ece8; --muted:#93a59d; --line:#2a3833;
+  --accent:#43c983; --accent-soft:#163326; --warn:#e7826a; --warn-soft:#3a1f19; --blue:#7fb0e3; --blue-soft:#172838; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto;padding-block:48px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:clamp(30px,5vw,44px);font-weight:900;letter-spacing:-.01em}
+h2{font-size:26px;font-weight:900;margin-bottom:14px}
+h3{font-size:18px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,.tc{font-family:var(--mono);font-size:.86em}
+code{background:var(--accent-soft);padding:1px 6px;border-radius:4px;word-break:break-all}
+.tc{color:var(--accent);letter-spacing:.04em;font-weight:600}
+.lead{font-size:18px;color:var(--muted);max-width:42em;margin-top:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--fg);font-weight:600}
+nav.toc{margin:36px 0 8px;display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{font-size:14px;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--surface)}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin-top:64px;position:relative}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2>*{min-width:0}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.box.yes{border-top:3px solid var(--accent)} .box.no{border-top:3px solid var(--warn)}
+.box ul{margin:6px 0 0;padding-left:20px} .box li{margin:4px 0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font-weight:700;font-size:13px;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;font-weight:600}
+/* 时间线图 */
+.tl{margin:18px 0 6px}
+.tl-bar{display:flex;height:58px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.tl-seg{display:flex;flex-direction:column;justify-content:center;padding:0 8px;font-size:13px;font-weight:700;color:var(--fg);border-right:1px solid var(--surface);min-width:0;overflow:hidden;white-space:nowrap}
+.tl-seg small{font-weight:400;color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+.s1{background:var(--accent-soft)} .s2{background:var(--blue-soft)} .s3{background:var(--bg)} .s4{background:var(--accent-soft)} .s5{background:var(--blue-soft)} .s6{background:var(--bg)}
+.tl-ticks{position:relative;height:22px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.tl-ticks span{position:absolute;transform:translateX(-50%)}
+.tl-ticks span:first-child{transform:none}.tl-ticks span:last-child{transform:translateX(-100%)}
+.tl-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 18px;margin-top:14px;font-size:14.5px}
+.tl-legend div{min-width:0}
+/* 原则 */
+.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.principles>*{min-width:0}
+@media (max-width:640px){.principles{grid-template-columns:1fr}}
+.pr{padding:18px 20px;background:var(--surface);border-radius:10px;border:1px solid var(--line)}
+.pr .n{font-family:var(--mono);color:var(--accent);font-weight:600;font-size:13px}
+.pr p{color:var(--muted);font-size:15px;margin:4px 0 0}
+/* 流程 */
+.steps{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:8px}
+.step{position:relative;padding:0 0 26px 26px}
+.step::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.step:last-child{padding-bottom:0}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.who>*{min-width:0}
+@media (max-width:640px){.who{grid-template-columns:1fr}}
+.who div{font-size:14.5px;padding:10px 14px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.who b{display:block;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.who .you b{color:var(--blue)} .who .ai b{color:var(--accent)}
+/* 处理卡片 */
+.proc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.proc>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{font-size:16px}
+.card .why{font-size:14px;color:var(--muted);margin:6px 0 0}
+.card .how{font-size:14px;margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+/* 迭代史 */
+.hist{display:flex;flex-direction:column;gap:12px}
+.h{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.h>*{min-width:0}
+@media (max-width:640px){.h{grid-template-columns:1fr;gap:4px}}
+.h .where{font-weight:700}
+.h .where small{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400}
+.h ul{margin:0;padding-left:18px;font-size:15px}
+.callout{border-left:3px solid var(--blue);background:var(--blue-soft);padding:14px 18px;border-radius:0 8px 8px 0;font-size:15px;margin-top:16px}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre}
+.copyrow{display:flex;gap:8px;align-items:flex-start}
+.copyrow .pre{flex:1;min-width:0}
+button.copy{font-family:var(--sans);font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+button.copy:hover{border-color:var(--accent);color:var(--accent)}
+ol.plain,ul.plain{padding-left:20px;margin:0} ol.plain li,ul.plain li{margin:6px 0}
+footer{margin-top:72px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head><body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Claude Code Skill · feixiang-workshop-recap</div>
+  <h1>飞象工作坊回顾片 Skill 交接指南</h1>
+  <p class="lead">工作坊办完以后，把现场拍的素材交给 Claude，按这套 skill 剪出一条 90 秒左右的竖屏纪实短片。这份指南写给接手的同事：什么时候用、怎么装、你要做什么、Claude 会做什么，以及我们为什么这样做。</p>
+  <div class="meta">
+    <span>仓库 <b><a href="https://github.com/zijian186012/feixiang-workshop-recap" target="_blank" rel="noopener">github.com/zijian186012/feixiang-workshop-recap</a></b></span>
+    <span>沉淀自 <b>6 场工作坊、约 30 个审片版本</b></span>
+    <span>更新于 <b>2026.12</b></span>
+  </div>
+  <nav class="toc" aria-label="目录">
+    <a href="#when">什么时候用</a><a href="#film">成片长什么样</a><a href="#install">安装</a><a href="#principles">判断标准与红线</a>
+    <a href="#flow">制作流程与分工</a><a href="#process">关键处理</a><a href="#review">怎么审片</a><a href="#history">迭代历程</a><a href="#faq">常见问题</a><a href="#files">文件地图</a>
+  </nav>
+</header>
+
+<section id="when">
+  <div class="eyebrow">01 · 使用场景</div>
+  <h2>什么时候用这个 skill</h2>
+  <p>判断只看一点：<b>线下、事后、用现场素材</b>。</p>
+  <div class="grid2">
+    <div class="box yes">
+      <h3>用它</h3>
+      <ul>
+        <li>线下 AI 工作坊、教师培训已经办完，素材到了，要剪一条回顾片</li>
+        <li>手上有分类粗剪（采访、讲师、屏幕、学员、全景、手部、合影）、采访转写、活动通知</li>
+        <li>要发视频号的「活动花絮」「纪实短视频」</li>
+      </ul>
+      <p style="margin-top:10px;font-size:14px;color:var(--muted)">对 Claude 说：「这场工作坊的素材到了，做个回顾片」，并给出素材文件夹和通知 PDF 的路径。</p>
+    </div>
+    <div class="box no">
+      <h3>不用它</h3>
+      <ul>
+        <li>线上直播的预告、预热片 → 用 <code>feixiang-promo</code></li>
+        <li>品牌宣传片、功能发布片、教程短片 → 用 <code>feixiang-promo</code></li>
+        <li>公众号文章 → 用 <code>feixiang-wechat-writer</code></li>
+        <li>只是对现成成片做个小剪辑</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="film">
+  <div class="eyebrow">02 · 成品规格</div>
+  <h2>成片长什么样</h2>
+  <p>片子的主角是<b>现场和老师</b>。观众刷到它，应该在一分半钟里相信三件事：活动真的发生了，老师们真的动手做出了能用在课堂上的东西，他们自己觉得有收获。作品只是证据，产品只是背景。</p>
+
+  <div class="tl" role="img" aria-label="标准结构时间线，总长约 92 秒">
+    <div class="tl-bar">
+      <div class="tl-seg s1" style="flex:10">开场<small>成果句+作品</small></div>
+      <div class="tl-seg s2" style="flex:7">交代<small>旁白+大景</small></div>
+      <div class="tl-seg s3" style="flex:9">讲师<small>谈现场</small></div>
+      <div class="tl-seg s4" style="flex:52">案例单元 ×2–3<small>一位老师讲完整一段：做了什么 → 怎么做的 → 感受，穿插作品与现场</small></div>
+      <div class="tl-seg s5" style="flex:11">收尾<small>群像→证书→合影</small></div>
+      <div class="tl-seg s6" style="flex:3.5">落版</div>
+    </div>
+    <div class="tl-ticks" aria-hidden="true">
+      <span style="left:0">00:00</span><span style="left:10.8%">00:10</span><span style="left:28.1%">00:26</span><span style="left:84.3%">01:18</span><span style="left:100%">01:32</span>
+    </div>
+  </div>
+  <div class="tl-legend">
+    <div><span class="tc">00:00 开场</span><br>做作品的老师本人说一句成果句，画面是他在现场动手，再亮出作品动起来。</div>
+    <div><span class="tc">00:10 交代</span><br>旁白说清时间、地点、谁、做什么，配地点标签和大景。</div>
+    <div><span class="tc">00:17 讲师</span><br>讲师讲老师们怎么学、怎么动手，配学员实操近景。</div>
+    <div><span class="tc">00:26 案例</span><br>3–4 位老师，每人一段讲完整，作品亮完必回现场。</div>
+    <div><span class="tc">01:18 收尾</span><br>旁白收束，满教室群像，证书等情绪镜头，最后横幅合影。</div>
+    <div><span class="tc">01:29 落版</span><br>配乐落在原曲结尾，「飞象老师」落版加音效。</div>
+  </div>
+
+  <div class="tablewrap" style="margin-top:22px">
+    <table>
+      <thead><tr><th>项</th><th>规格</th></tr></thead>
+      <tbody>
+        <tr><td>画面</td><td>竖屏 1080×1920，30fps，H.264；素材是 iPhone HLG，成片保持 HLG 色彩标记</td></tr>
+        <tr><td>时长</td><td>85–95 秒；全员出镜时可放到 100–110 秒</td></tr>
+        <tr><td>声音</td><td>-14 LUFS，峰值 -1 dBTP，AAC 256k；人声、配乐、音效三轨分开留底</td></tr>
+        <tr><td>包装</td><td>白字黑描边字幕（每屏 ≤14 字）、纸飞机人名条、绿色定位针地点标签、现场底+作品局部面板、白色圆角信息字卡、白底柔光落版</td></tr>
+        <tr><td>人物</td><td>3–4 位老师 + 1 位讲师；人多了每个人都讲不完整</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="install">
+  <div class="eyebrow">03 · 安装</div>
+  <h2>安装与环境</h2>
+  <p>把仓库克隆到 Claude Code 的 skills 目录，Claude 会根据你的说法自动调用。</p>
+  <div class="copyrow">
+    <div class="pre" id="cmd1">git clone https://github.com/zijian186012/feixiang-workshop-recap ~/.claude/skills/feixiang-workshop-recap</div>
+    <button class="copy" type="button" data-target="cmd1">复制</button>
+  </div>
+  <div class="tablewrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th>依赖</th><th>用途</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>ffmpeg</td><td>剪辑合成</td><td>需带 libx264；没有 drawtext 滤镜也没关系，文字都用 Python 渲染</td></tr>
+        <tr><td>Python 3</td><td>引擎和包装</td><td><code>pip install pillow numpy scipy</code></td></tr>
+        <tr><td>whisper CLI</td><td>采访转写、切点核对</td><td>模型用 large-v3-turbo</td></tr>
+        <tr><td>MiSans 字体</td><td>字幕、人名条</td><td>装到 <code>~/Library/Fonts</code>；人名条的名字用系统苹方</td></tr>
+        <tr><td>lark-cli</td><td>飞书脚本文档</td><td>用你自己的飞书账号登录</td></tr>
+        <tr><td>ego-browser</td><td>作品录屏、Suno 配乐</td><td>需要你已登录 Suno</td></tr>
+        <tr><td>demucs、praat-parselmouth</td><td>换旁白、修声调</td><td>按需安装</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">仓库里的示例已经脱敏，老师姓名写作「A老师」「讲师甲」，学校写作「某某小学」。时间线示例里的路径是原作者的机器路径，新项目复制后要改成你自己的。</div>
+</section>
+
+<section id="principles">
+  <div class="eyebrow">04 · 判断标准</div>
+  <h2>四个判断标准</h2>
+  <p>skill 里所有具体规则都从这四条推出来。遇到规则没写到的情况，Claude 和你都按这四条判断。</p>
+  <div class="principles">
+    <div class="pr"><span class="n">01</span><h3>现场感</h3><p>每一段都让观众看到这个教室里正在发生什么。作品亮完就回到现场，空镜优先选老师在动手、在讲台上演示的画面。</p></div>
+    <div class="pr"><span class="n">02</span><h3>对得上</h3><p>人名、单位、作品、镜头、事实都和真人真事对得上。某位老师的手部镜头只出现在他自己的段落，人数以通知为准，作品标题照抄页面。</p></div>
+    <div class="pr"><span class="n">03</span><h3>听得懂、看得清</h3><p>手机上看，只播一遍。一句原声说完整，一个画面看清楚，人名条和字幕不出画、不互相挡。</p></div>
+    <div class="pr"><span class="n">04</span><h3>自然不做作</h3><p>老师讲自己的经历，不替产品打广告；画面靠真实素材和硬切出节奏，不靠数码推拉、防抖、堆特效。</p></div>
+  </div>
+
+  <h3 style="margin-top:32px">红线：碰了就返工</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>不做</th><th>因为</th></tr></thead>
+      <tbody>
+        <tr><td>用别人的镜头冒充某位老师</td><td>当事人和同事一眼就能认出来</td></tr>
+        <tr><td>没有画面证据的作品硬讲</td><td>观众看不到就是空话；拿别人的屏幕顶上会串了归属</td></tr>
+        <tr><td>原声截半句、吞字</td><td>观众听不懂，当事人会觉得被剪坏了</td></tr>
+        <tr><td>产品夸赞原声</td><td>「功能强大」「很方便」「感谢飞象」一听就是广告</td></tr>
+        <tr><td>贬低产品、和活动要求矛盾</td><td>「很多老师不知道飞象」「没带电脑也能做」都会拆台</td></tr>
+        <tr><td>画面露出个人信息</td><td>手机号、姓名表单发出去就收不回来，直接换镜头</td></tr>
+        <tr><td>横屏素材被拉成竖屏</td><td>人变得又瘦又高，观众一眼就觉得画面坏了</td></tr>
+        <tr><td>不经挑选就下载 Suno 配乐</td><td>每次下载都扣每月有限的次数</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:32px">每期都要新鲜的地方</h3>
+  <p>规则只负责不出错，片子好不好看要靠每期自己去找。下面这几处是留给 Claude 发挥的：</p>
+  <ul class="plain">
+    <li><b>开场钩子</b>：这期采访里最有收获感的那句成果句，加上最能动起来的那个作品。</li>
+    <li><b>旁白</b>：不套往期模板，用这一场独有的细节，比如雪后踏雪而来、红色资源就在家门口。</li>
+    <li><b>案例排序</b>：看谁的素材最能撑起「做了什么 → 怎么做的 → 有什么感受」。</li>
+    <li><b>配乐情绪</b>：按现场气氛定风格，底线是有推进感、速度不拖旁白。</li>
+    <li><b>收尾情绪点</b>：证书、欢呼、讲台合影，现场有什么就用什么。</li>
+  </ul>
+</section>
+
+<section id="flow">
+  <div class="eyebrow">05 · 流程与分工</div>
+  <h2>制作流程：你做什么，Claude 做什么</h2>
+  <p>一条片子从素材到定稿，通常 2–3 天、3–7 个版本。下面每一步都标出了需要你参与的部分。</p>
+  <div class="steps">
+    <div class="step">
+      <h3>1. 读素材、认人</h3>
+      <div class="who">
+        <div class="you"><b>你</b>给出粗剪素材文件夹（外接盘也行）、素材表、转写、交接说明、活动通知 PDF</div>
+        <div class="ai"><b>Claude</b>每条素材拼图看一遍；把受访老师和他的现场镜头、作品、桌牌对上；从通知读出活动全称、主办承办、人数；检测横屏拉伸</div>
+      </div>
+    </div>
+    <div class="step">
+      <h3>2. 对齐方案</h3>
+      <div class="who">
+        <div class="you"><b>你</b>确认选哪 3–4 位老师、主案例是哪个，提供作品链接，告诉 Claude 名字怎么读</div>
+        <div class="ai"><b>Claude</b>给出选人建议，说清每个人在片子里起什么作用，列出拿不准的问题</div>
+      </div>
+    </div>
+    <div class="step">
+      <h3>3. 脚本和飞书文档</h3>
+      <div class="who">
+        <div class="you"><b>你</b>在飞书文档里回填人名条（姓名、学校全称、学段）、作品链接；按旁白稿做 TTS 配音，把音频文件给 Claude</div>
+        <div class="ai"><b>Claude</b>出飞书文档：人名条表、活动信息、待确认问题、旁白稿、分段脚本、关键画面、配乐说明</div>
+      </div>
+    </div>
+    <div class="step">
+      <h3>4. 准备素材</h3>
+      <div class="who">
+        <div class="you"><b>你</b>在 Suno 里试听两种风格的配乐，挑定一首；遇到真人验证时帮忙点一下</div>
+        <div class="ai"><b>Claude</b>逐句定原声切点并核对；切旁白、修读音；录作品；写配乐 demo、在 Suno 生成，你挑定后只下载那一首</div>
+      </div>
+    </div>
+    <div class="step">
+      <h3>5. 合成与自检</h3>
+      <div class="who">
+        <div class="you"><b>你</b>等着就好</div>
+        <div class="ai"><b>Claude</b>按时间线合成；对照自检清单逐条查：抽帧拼图、整片重新转写、量响度、查色彩标记、查口型；发现问题先自己修</div>
+      </div>
+    </div>
+    <div class="step">
+      <h3>6. 审片迭代</h3>
+      <div class="who">
+        <div class="you"><b>你</b>看片，按秒数提意见（见下一节「怎么审片」）</div>
+        <div class="ai"><b>Claude</b>每版递增保存，说清改了什么、在第几秒；把通用的意见写回 skill，下一条片子直接用上</div>
+      </div>
+    </div>
+    <div class="step">
+      <h3>7. 定稿交付</h3>
+      <div class="who">
+        <div class="you"><b>你</b>从 3 张封面备选图里挑一张，用自己的流程做封面</div>
+        <div class="ai"><b>Claude</b>更新飞书文档到定稿版；把成片、时间线、切点、三轨分轨存进 <code>交付/</code>；截 3 张现场学习场景备选图</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="eyebrow">06 · 关键处理</div>
+  <h2>我们在中间做了哪些处理</h2>
+  <p>这些是成片质量的来源，大多是审片时被指出问题后才补上的。每一项都写了为什么要这样做。</p>
+  <div class="proc">
+    <div class="card"><h3>认人与镜头归属</h3><p class="why">一位老师的手部镜头放到别人段落里，当事人一眼就能看出来。</p><p class="how">按衣服、发型、表带、电脑壳、桌牌，把学员镜头里的受访老师逐个认出来列成表；拿不准就用大景。</p></div>
+    <div class="card"><h3>原声切点按能量曲线定</h3><p class="why">转写软件给的词时间常偏早 0.1–0.2 秒，按它切会吞掉最后一个字（「问卷」的「卷」就被吞过）。</p><p class="how">按 20ms 能量曲线，出点落在末字尾音完全消失之后；每段切好后单独再转写一遍核对头尾。</p></div>
+    <div class="card"><h3>原声去营销化</h3><p class="why">观众想听老师的收获，不想听广告。</p><p class="how">优先选课堂真实问题、现场亲手做了什么、对学生和教师职业的感受；产品价值从老师的经历里自然带出来。</p></div>
+    <div class="card"><h3>露脸口型逐段对齐</h3><p class="why">原声是几段拼起来的，画面一路连播会越来越对不上嘴。</p><p class="how">露脸镜头在每个拼接点切开，每小段按重叠最长的那句原声算画面入点，和原声同倍速；误差控制在 ±20ms。</p></div>
+    <div class="card"><h3>语速按人定</h3><p class="why">有的老师说话慢，统一倍速会让快的人显得赶。</p><p class="how">按每人平均字速算倍速，范围 1.06–1.18；旁白统一 1.04 倍。拼接间隔 0.05 秒，听不出接缝。</p></div>
+    <div class="card"><h3>作品：现场底 + 局部面板</h3><p class="why">整页作品卡像宣传海报，看不出是在这个活动里做的。</p><p class="how">底是轻微模糊的教室实拍，作品只裁关键的约 2/3；标题条逐字照抄作品页面；亮完必回现场。</p></div>
+    <div class="card"><h3>作品录屏</h3><p class="why">canvas 和 JS 动画实时截图只有每秒 5 帧，看起来卡。</p><p class="how">接管页面时钟逐帧推进再截图，严格 30 帧；拖拽用真实鼠标事件；不点「提交」，不往老师的真实看板写数据。</p></div>
+    <div class="card"><h3>空镜：不防抖、不推拉</h3><p class="why">现场本来是手持拍的，再叠防抖和数码推拉，就是审片说的「AI 画面通病」。</p><p class="how">逐帧算晃动分，挑最稳的一段；节奏靠硬切。只有片尾合影运镜是例外。</p></div>
+    <div class="card"><h3>横屏拉伸检测</h3><p class="why">粗剪常把横屏素材硬拉成竖屏，人变瘦高，靠肉眼容易漏。</p><p class="how"><code>stretch_check.py</code> 用 FFT 比较两个方向的高频能量，拉伸素材约 0.2，正常 1.0 以上；查到的用 wide 类型还原 16:9。</p></div>
+    <div class="card"><h3>隐私检查</h3><p class="why">学员屏幕上常开着提交表单，姓名、手机号都清清楚楚。</p><p class="how">带屏幕的镜头首尾各抽一帧放大看，露了就换；素材表里的手机号不写进任何文档。</p></div>
+    <div class="card"><h3>人名条统一</h3><p class="why">单位写全称后常常出画，只缩一条又会大小不一。</p><p class="how">单位写正式全称，头衔只到学段；有一条超长，全片统一缩放（如 0.75）。</p></div>
+    <div class="card"><h3>合影运镜</h3><p class="why">静态居中的横幅合影显得死板，横幅太小也看不清。</p><p class="how">先定在横幅上放大到能看清，再拉远、左扫、右扫，停在完整尺寸接落版；每步对齐配乐拍点，逐帧查有没有人手挡镜头。</p></div>
+    <div class="card"><h3>配乐：推进感 + 平滑让路</h3><p class="why">点状的拨弦显得碎；侧链压缩会让音乐在句间突然冒出来。</p><p class="how">Suno 用自写的主旋律 demo 生成，长音铺底逐段递增；按人声区间做音量包络缓降缓升；结尾接原曲的收尾小节。</p></div>
+    <div class="card"><h3>保住 HLG 色彩</h3><p class="why">局部重做时经过 RGB 转换又丢了色彩标记，整条片子发灰发白（昌平 v4）。</p><p class="how">逐帧替换用 yuv420p 原始数据，输入输出都写明 bt2020 / arib-std-b67 标记；交付前用 ffprobe 核对。</p></div>
+    <div class="card"><h3>分轨留底</h3><p class="why">一次电脑清理把工作目录全删了，后来换一句旁白只能靠 AI 人声分离硬抠。</p><p class="how">每版都把时间线、切点、人声/配乐/音效三轨存进 <code>交付/文字与制作记录/</code>。</p></div>
+  </div>
+</section>
+
+<section id="review">
+  <div class="eyebrow">07 · 审片</div>
+  <h2>怎么审片、怎么给意见</h2>
+  <p>Claude 自己听不了声音、看片也只能抽帧，所以你的审片是最后一道关。下面这些是历次审片最常抓到的问题，可以按这个顺序看：</p>
+  <ol class="plain">
+    <li><b>前 10 秒</b>：开场那句话有没有收获感、有没有说完？作品是不是在动？</li>
+    <li><b>每句原声的结尾</b>：有没有吞字？两句之间有没有说重复？</li>
+    <li><b>露脸镜头</b>：嘴型对不对得上？人名条里的单位和学段对不对？</li>
+    <li><b>空镜</b>：有没有晃、有没有被拉宽、有没有别人的镜头串进来、屏幕上有没有露出个人信息？</li>
+    <li><b>收尾</b>：情绪够不够？合影运镜顺不顺？配乐是不是自然落下？</li>
+    <li><b>整体</b>：画面有没有发灰发白？音量有没有忽大忽小？</li>
+  </ol>
+  <div class="callout">给意见时带上秒数，比如「45 秒那句没说完」。如果是通用规律（「空镜不要推拉」「人名条只写到学段」），直接说出来，Claude 会写进 skill 的 <code>craft.md</code>，以后每条片子都按这条执行。</div>
+</section>
+
+<section id="history">
+  <div class="eyebrow">08 · 迭代历程</div>
+  <h2>六场工作坊，这套做法是怎么来的</h2>
+  <p>起点是三条官方参考片（天津西青、山东济南、潍坊）的拆解，以天津那条为基底。之后每一场都在审片中补上新规律：</p>
+  <div class="hist">
+    <div class="h"><div class="where">海南儋州<small>2026.11 · 7 版</small></div><ul><li>定下基本结构：本人开场 → 交代 → 讲师 → 案例 → 收尾</li><li>作品用「现场底 + 局部面板」，亮完必回现场</li><li>旁白事实以通知为准，「工作坊」的「坊」读三声</li></ul></div>
+    <div class="h"><div class="where">天津河西<small>2026.11</small></div><ul><li>原声去营销化，讲老师自己的经历</li><li>钩子要用成果句；原声说完再切；一句话也要能听懂</li><li>面板标题逐字照抄作品页面</li></ul></div>
+    <div class="h"><div class="where">山东德州<small>2026.11</small></div><ul><li>开场先半身再全身，切到屏幕就给作品</li><li>原声剪干净：断开重说只留一遍，拼接间隔 0.05 秒</li><li>空镜多用老师上台演示</li></ul></div>
+    <div class="h"><div class="where">河北承德<small>2026.12</small></div><ul><li>旁白每期不能雷同</li><li>配乐不能比旁白慢；logo 和地点标签要大、离边远</li></ul></div>
+    <div class="h"><div class="where">天津滨海<small>2026.12 · 7 版</small></div><ul><li>没有画面证据的作品整段不用；屏幕镜头查隐私</li><li>横屏拉伸检测；空镜不防抖不推拉</li><li>字卡宁可干净；横幅合影只在结尾用一次；口型逐段对齐</li></ul></div>
+    <div class="h"><div class="where">北京昌平<small>2026.12 · 5 版</small></div><ul><li>出点包住末字尾音；开场两句不能说同一件事</li><li>人名条写全称、只到学段；证书镜头专门找，放在合影前</li><li>保住 HLG 色彩；分轨留底；skill 整体重构为「判断标准 + 做法与原因」</li></ul></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="eyebrow">09 · 常见问题</div>
+  <h2>常见问题</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>情况</th><th>怎么办</th></tr></thead>
+      <tbody>
+        <tr><td>素材在外接盘上</td><td>直接给盘上的路径；合成期间盘不能拔，否则时间线读不到素材</td></tr>
+        <tr><td>飞书提示授权过期</td><td>在 Claude Code 里输入 <code>! lark-cli auth login</code>，按提示登录</td></tr>
+        <tr><td>Suno 弹出真人验证</td><td>Claude 会停下来交给你，点完验证再让它继续</td></tr>
+        <tr><td>某位老师没有作品画面</td><td>采访集中放前面说完，后面换成他的现场镜头和群像；连现场都没有，就整段撤掉</td></tr>
+        <tr><td>配音某个字读错了</td><td>Claude 用 Praat 修声调，不改音色；修完请你听一遍确认</td></tr>
+        <tr><td>定稿后只想换一句旁白</td><td>有分轨就直接换；分轨丢了，Claude 用 demucs 从成片里分离出去人声底再换</td></tr>
+        <tr><td>成片发灰发白</td><td>多半是色彩标记丢了，让 Claude 用 ffprobe 查色彩标记并按 HLG 重新输出</td></tr>
+        <tr><td>片子超过 95 秒</td><td>先删重复的原声，不删现场镜头</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="files">
+  <div class="eyebrow">10 · 文件地图</div>
+  <h2>仓库里有什么</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>文件</th><th>内容</th><th>什么时候看</th></tr></thead>
+      <tbody>
+        <tr><td><code>SKILL.md</code></td><td>入口：片子定位、判断标准、红线、发挥空间、流程</td><td>第一次接手时通读</td></tr>
+        <tr><td><code>references/craft.md</code></td><td>开场、原声、旁白、空镜、作品、人名条、收尾、配乐的做法与原因</td><td>想知道「为什么这样剪」</td></tr>
+        <tr><td><code>references/checklist.md</code></td><td>交付前自检清单</td><td>每版出片后</td></tr>
+        <tr><td><code>references/packaging.md</code></td><td>字幕、人名条、面板、字卡、落版的尺寸和位置</td><td>改包装样式时</td></tr>
+        <tr><td><code>references/workflow-tools.md</code></td><td>转写、录屏、Suno、合成、局部重渲、换旁白的操作和坑</td><td>某一步卡住时</td></tr>
+        <tr><td><code>references/reference-samples.md</code></td><td>参考片拆解 + 各期审片纪要</td><td>想知道某条规则的来历</td></tr>
+        <tr><td><code>scripts/build_recap.py</code></td><td>合成引擎：读时间线文件，出成片</td><td>—</td></tr>
+        <tr><td><code>scripts/timeline_blocks.py</code></td><td>推荐的时间线写法：按段落写，自动对拍、自动算倍速、自动对口型</td><td>新项目从它复制起步</td></tr>
+        <tr><td><code>scripts/pack.py</code></td><td>字幕、人名条、地点标签、字卡、作品面板、落版的渲染</td><td>—</td></tr>
+        <tr><td><code>scripts/groupcam.py</code> 等</td><td>合影运镜、拉伸检测、拼图、配乐网格、切点核对、修声调</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  飞象老师 AI 工作坊回顾片 skill · 交接指南 · 示例人物已脱敏 · 有新的审片规律，请写进 <code>references/craft.md</code> 并在审片纪要里记一行出处。
+</footer>
+</div>
+
+<script>
+document.querySelectorAll("button.copy").forEach(function(b){
+  b.addEventListener("click",function(){
+    var el=document.getElementById(b.dataset.target), t=el.textContent;
+    function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="已选中，按 ⌘C";}
+    try{navigator.clipboard.writeText(t).then(function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制"},1600)},sel)}catch(e){sel()}
+  });
+});
+</script>
+
+</body>
+</html>
